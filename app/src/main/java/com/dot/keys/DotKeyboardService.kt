@@ -88,13 +88,13 @@ class DotKeyboardService : InputMethodService() {
         last.addView(key(if (lang == "en") "EN" else "RU", 1.5f) { lang = if (lang == "ru") "en" else "ru"; render() })
         last.addView(key(" ", 5f) { typed(" ") })
         last.addView(key(".", 1f, listOf("…", "!", "?", ":", ";", "-")) { typed(it) })
-        last.addView(key("↵", 1.6f, accent = true) { enter() })
+        last.addView(key("↵", 1.6f, isAccent = true) { enter() })
         root.addView(last)
     }
 
     private fun key(
         label: String, w: Float, al: List<String> = emptyList(), rep: Boolean = false,
-        accent: Boolean = false, on: Boolean = false, act: (String) -> Unit
+        isAccent: Boolean = false, on: Boolean = false, act: (String) -> Unit
     ): TextView {
         val rad = pr().getInt("kr", 14)
         val kh = pr().getInt("kh", 48)
@@ -106,7 +106,7 @@ class DotKeyboardService : InputMethodService() {
             tv.background = GradientDrawable().apply {
                 cornerRadius = dp(rad).toFloat()
                 setColor(when {
-                    pressed || accent -> accent()
+                    pressed || isAccent -> accent()
                     on -> 0xFF555555.toInt()
                     w > 1.4f && w < 2f -> 0xFF2A2A2A.toInt()
                     else -> 0xFF1B1B1B.toInt()
